@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detention Setter Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Detention Setter Management System</h1>
+      <p class="subtitle">UK School Detention Management</p>
+
+      <section id="loginSection" class="card">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label>
+            Username
+            <input type="text" id="username" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" required />
+          </label>
+          <button type="submit">Sign in</button>
+        </form>
+        <p class="hint">
+          Demo accounts: <code>teacher1 / TeacherPass123!</code>,
+          <code>student1 / StudentPass123!</code>
+        </p>
+      </section>
+
+      <section id="dashboardSection" class="card hidden">
+        <div class="dashboard-head">
+          <h2 id="welcome"></h2>
+          <button id="logoutBtn" class="secondary">Logout</button>
+        </div>
+
+        <div id="teacherPanel" class="hidden">
+          <h3>Set New Detention (Teachers only)</h3>
+          <form id="detentionForm">
+            <label>
+              Student username
+              <input type="text" id="studentName" required />
+            </label>
+            <label>
+              Reason
+              <textarea id="reason" rows="3" required></textarea>
+            </label>
+            <button type="submit">Set detention</button>
+          </form>
+        </div>
+
+        <h3>Detentions</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Reason</th>
+              <th>Set by</th>
+              <th>Date</th>
+              <th id="actionHead" class="hidden">Action</th>
+            </tr>
+          </thead>
+          <tbody id="detentionTableBody"></tbody>
+        </table>
+      </section>
+
+      <p id="message"></p>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
